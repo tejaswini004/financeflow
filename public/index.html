@@ -1,0 +1,950 @@
+<!doctype html>
+<html lang="en">
+
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+
+  <title>FinanceFlow — Personal Finance</title>
+
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+
+  <link
+    href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap"
+    rel="stylesheet"
+  >
+
+  <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+
+  <link rel="stylesheet" href="/styles.css">
+</head>
+
+<body>
+
+  <!-- Toast -->
+  <div id="toast"></div>
+
+
+  <!-- =====================================================
+       LOGIN / REGISTER
+       ===================================================== -->
+
+  <div id="authView" class="auth-shell">
+    <!-- FinanceFlow Background Graphics -->
+<div class="auth-decor" aria-hidden="true">
+
+    <!-- Growth Chart - Right Side -->
+    <svg class="growth-graphic" viewBox="0 0 300 240" fill="none">
+        <g opacity="0.65">
+            <rect x="35" y="155" width="35" height="65" rx="5" fill="#087E73"/>
+            <rect x="85" y="120" width="35" height="100" rx="5" fill="#00B894"/>
+            <rect x="135" y="85" width="35" height="135" rx="5" fill="#00B894"/>
+            <rect x="185" y="45" width="35" height="175" rx="5" fill="#20D6B0"/>
+
+            <path d="M20 150 L85 110 L135 125 L215 35"
+                  stroke="#20D6B0" stroke-width="7"
+                  stroke-linecap="round" stroke-linejoin="round"/>
+
+            <path d="M185 35 L215 35 L215 65"
+                  stroke="#20D6B0" stroke-width="7"
+                  stroke-linecap="round" stroke-linejoin="round"/>
+        </g>
+    </svg>
+
+    <!-- Wallet - Left Side -->
+    <svg class="wallet-graphic" viewBox="0 0 220 190" fill="none">
+
+        <path d="M25 55 L165 25 Q180 22 185 40 L205 135 Q210 155 190 160 L45 180 Q25 182 20 160 L5 85 Q0 65 25 55Z"
+              fill="#075E58" stroke="#20D6B0" stroke-width="5"/>
+
+        <path d="M20 75 L175 48"
+              stroke="#20D6B0" stroke-width="3" stroke-dasharray="7 6"/>
+
+        <rect x="125" y="90" width="85" height="48" rx="15"
+              fill="#103F43" stroke="#20D6B0" stroke-width="4"/>
+
+        <circle cx="155" cy="114" r="8" fill="#D6B66A"/>
+
+        <circle cx="65" cy="40" r="34"
+                fill="#B99A4B" stroke="#E7D18A" stroke-width="4"/>
+
+        <text x="65" y="52" text-anchor="middle"
+              font-size="35" font-weight="bold" fill="#FFF2C2">₹</text>
+    </svg>
+
+</div>
+
+    <div class="auth-brand">
+
+      <div class="brand-mark">₹</div>
+
+      <div>
+        <strong>FinanceFlow</strong>
+        <span>Smart personal finance</span>
+      </div>
+
+    </div>
+
+
+    <div class="auth-card">
+
+      <div class="auth-tabs">
+
+        <button
+          class="tab active"
+          data-auth="login">
+          Login
+        </button>
+
+        <button
+          class="tab"
+          data-auth="register">
+          Create account
+        </button>
+
+      </div>
+
+
+      <!-- LOGIN -->
+
+      <div id="loginForm" class="auth-form">
+
+        <h1>Welcome back</h1>
+
+        <p>
+          Take control of your money with one simple dashboard.
+        </p>
+
+
+        <label>
+          Email
+
+          <input
+            id="loginEmail"
+            type="email"
+            placeholder="you@example.com"
+            value="demo@financeflow.com"
+          >
+
+        </label>
+
+
+        <label>
+          Password
+
+          <input
+            id="loginPassword"
+            type="password"
+            placeholder="••••••••"
+            value="Demo@123"
+          >
+
+        </label>
+
+
+        <button
+          id="loginBtn"
+          class="primary wide">
+          Sign in
+        </button>
+
+
+        <button
+          id="demoBtn"
+          class="ghost wide">
+          Use demo account
+        </button>
+
+      </div>
+
+
+      <!-- REGISTER -->
+
+      <div
+        id="registerForm"
+        class="auth-form hidden">
+
+        <h1>Create your account</h1>
+
+        <p>
+          Start tracking your income, expenses and goals.
+        </p>
+
+
+        <label>
+          Full name
+
+          <input
+            id="regName"
+            placeholder="Your name"
+          >
+
+        </label>
+
+
+        <label>
+          Email
+
+          <input
+            id="regEmail"
+            type="email"
+            placeholder="you@example.com"
+          >
+
+        </label>
+
+
+        <label>
+          Password
+
+          <input
+            id="regPassword"
+            type="password"
+            placeholder="At least 6 characters"
+          >
+
+        </label>
+
+
+        <button
+          id="registerBtn"
+          class="primary wide">
+          Create account
+        </button>
+
+      </div>
+
+
+      <div class="demo-note">
+
+        Demo:
+        <b>demo@financeflow.com</b>
+        ·
+        <b>Demo@123</b>
+
+      </div>
+
+    </div>
+
+
+    <div class="auth-foot">
+
+      PostgreSQL • Node.js • HTML • CSS • JavaScript
+
+    </div>
+
+  </div>
+
+
+
+  <!-- =====================================================
+       MAIN APPLICATION
+       ===================================================== -->
+
+  <div id="appView" class="app-shell hidden">
+
+
+    <!-- SIDEBAR -->
+
+    <aside class="sidebar">
+
+      <div class="brand">
+
+        <div class="brand-mark">₹</div>
+
+        <div>
+
+          <strong>FinanceFlow</strong>
+
+          <span>Finance management</span>
+
+        </div>
+
+      </div>
+
+
+      <nav>
+
+        <button
+          class="nav-item active"
+          data-page="dashboard">
+
+          <span>⌂</span>
+          Dashboard
+
+        </button>
+
+
+        <button
+          class="nav-item"
+          data-page="transactions">
+
+          <span>↕</span>
+          Transactions
+
+        </button>
+
+
+        <button
+          class="nav-item"
+          data-page="budgets">
+
+          <span>◎</span>
+          Budgets
+
+        </button>
+
+
+        <button
+          class="nav-item"
+          data-page="analytics">
+
+          <span>◩</span>
+          Analytics
+
+        </button>
+
+
+        <button
+          class="nav-item"
+          data-page="reports">
+
+          <span>▤</span>
+          Reports
+
+        </button>
+
+
+        <button
+          class="nav-item"
+          data-page="categories">
+
+          <span>◆</span>
+          Categories
+
+        </button>
+
+
+        <button
+          class="nav-item"
+          data-page="notifications">
+
+          <span>♢</span>
+
+          Notifications
+
+          <em id="notifBadge">0</em>
+
+        </button>
+
+      </nav>
+
+
+      <div class="sidebar-bottom">
+
+        <div class="tip">
+
+          <b>Smart money tip</b>
+
+          <p>
+            Give every rupee a purpose.
+            Small daily improvements become
+            big yearly savings.
+          </p>
+
+        </div>
+
+
+        <button
+          id="logoutBtn"
+          class="logout">
+
+          ↪ Log out
+
+        </button>
+
+      </div>
+
+    </aside>
+
+
+
+    <!-- =====================================================
+         MAIN CONTENT
+         ===================================================== -->
+
+    <main class="main">
+
+
+      <!-- TOP BAR -->
+
+      <header class="topbar">
+
+        <div>
+
+          <span class="eyebrow">
+            PERSONAL FINANCE
+          </span>
+
+          <h2 id="pageTitle">
+            Dashboard
+          </h2>
+
+        </div>
+
+
+        <div class="top-actions">
+
+          <button
+            id="quickAdd"
+            class="primary">
+
+            ＋ Add transaction
+
+          </button>
+
+
+          <button
+            id="profileBtn"
+            class="profile">
+
+            <span id="avatar">
+              D
+            </span>
+
+            <span id="userName">
+              Demo User
+            </span>
+
+          </button>
+
+        </div>
+
+      </header>
+
+
+
+      <!-- =====================================================
+           DYNAMIC PAGE CONTENT
+           ===================================================== -->
+
+      <section id="pageContent">
+
+
+        <!--
+          app.js normally renders Dashboard /
+          Transactions / Budgets etc. here.
+
+          This placeholder will be replaced by app.js.
+        -->
+
+
+        <!-- =================================================
+             LAST MONTH SUMMARY
+             ================================================= -->
+
+        <div
+          id="lastMonthSummary"
+          class="last-month-summary">
+
+          <div class="last-month-heading">
+
+            <div>
+
+              <span class="eyebrow">
+                MONTHLY SUMMARY
+              </span>
+
+              <h3>
+                Last Month
+              </h3>
+
+              <p>
+                Your spending from the previous month
+              </p>
+
+            </div>
+
+
+            <div class="last-month-symbol">
+              ₹
+            </div>
+
+          </div>
+
+
+          <div class="last-month-content">
+
+
+            <!-- MONTH -->
+
+            <div class="last-month-box">
+
+              <span>
+                Month
+              </span>
+
+              <strong id="lastMonthName">
+                Loading...
+              </strong>
+
+            </div>
+
+
+            <!-- TOTAL EXPENSE -->
+
+            <div class="last-month-box">
+
+              <span>
+                Total Spent
+              </span>
+
+              <strong id="lastMonthExpenses">
+                ₹0
+              </strong>
+
+            </div>
+
+
+            <!-- TRANSACTIONS -->
+
+            <div class="last-month-box">
+
+              <span>
+                Transactions
+              </span>
+
+              <strong id="lastMonthTransactions">
+                0
+              </strong>
+
+            </div>
+
+
+          </div>
+
+
+          <button
+            id="lastMonthRefresh"
+            class="last-month-btn"
+            type="button">
+
+            ↻ Refresh last month
+
+          </button>
+
+        </div>
+
+      </section>
+
+    </main>
+
+  </div>
+
+
+
+  <!-- =====================================================
+       TRANSACTION MODAL
+       ===================================================== -->
+
+  <div
+    id="modal"
+    class="modal hidden">
+
+
+    <div class="modal-card">
+
+
+      <div class="modal-head">
+
+        <div>
+
+          <span class="eyebrow">
+            QUICK ACTION
+          </span>
+
+          <h3 id="modalTitle">
+            Add transaction
+          </h3>
+
+        </div>
+
+
+        <button
+          id="modalClose"
+          class="icon-btn">
+
+          ×
+
+        </button>
+
+      </div>
+
+
+
+      <form
+        id="transactionForm"
+        class="form-grid">
+
+
+        <input
+          id="txId"
+          type="hidden"
+        >
+
+
+        <label>
+
+          Type
+
+          <select id="txType">
+
+            <option value="expense">
+              Expense
+            </option>
+
+            <option value="income">
+              Income
+            </option>
+
+          </select>
+
+        </label>
+
+
+        <label>
+
+          Amount (₹)
+
+          <input
+            id="txAmount"
+            type="number"
+            min="1"
+            step="0.01"
+            required
+            placeholder="0.00"
+          >
+
+        </label>
+
+
+        <label>
+
+          Description
+
+          <input
+            id="txDescription"
+            required
+            placeholder="e.g. Groceries"
+          >
+
+        </label>
+
+
+        <label>
+
+          Category
+
+          <select id="txCategory"></select>
+
+        </label>
+
+
+        <label>
+
+          Date
+
+          <input
+            id="txDate"
+            type="date"
+            required
+          >
+
+        </label>
+
+
+        <label>
+
+          Payment method
+
+          <select id="txPayment">
+
+            <option>
+              UPI
+            </option>
+
+            <option>
+              Card
+            </option>
+
+            <option>
+              Cash
+            </option>
+
+            <option>
+              Bank Transfer
+            </option>
+
+            <option>
+              Other
+            </option>
+
+          </select>
+
+        </label>
+
+
+        <div class="form-actions">
+
+          <button
+            type="button"
+            id="cancelModal"
+            class="ghost">
+
+            Cancel
+
+          </button>
+
+
+          <button
+            class="primary"
+            type="submit">
+
+            Save transaction
+
+          </button>
+
+        </div>
+
+
+      </form>
+
+    </div>
+
+  </div>
+
+
+
+  <!-- =====================================================
+       JAVASCRIPT
+       ===================================================== -->
+
+  <script src="/app.js"></script>
+
+
+  <!-- =====================================================
+       LAST MONTH FUNCTION
+       ===================================================== -->
+
+  <script>
+
+    async function loadLastMonth() {
+
+      try {
+
+        /*
+         * Find previous month
+         */
+
+        const today = new Date();
+
+        const previousMonth = new Date(
+          today.getFullYear(),
+          today.getMonth() - 1,
+          1
+        );
+
+
+        const year =
+          previousMonth.getFullYear();
+
+
+        const month =
+          String(
+            previousMonth.getMonth() + 1
+          ).padStart(2, "0");
+
+
+        const monthValue =
+          `${year}-${month}`;
+
+
+        /*
+         * Human-readable month
+         */
+
+        const monthName =
+          previousMonth.toLocaleDateString(
+            "en-IN",
+            {
+              month: "long",
+              year: "numeric"
+            }
+          );
+
+
+        const monthElement =
+          document.getElementById(
+            "lastMonthName"
+          );
+
+
+        if (monthElement) {
+
+          monthElement.textContent =
+            monthName;
+
+        }
+
+
+        /*
+         * Get token
+         */
+
+        const token =
+          localStorage.getItem("token");
+
+
+        if (!token) {
+          return;
+        }
+
+
+        /*
+         * Ask backend for previous month
+         */
+
+        const response =
+          await fetch(
+            `/api/dashboard?month=${monthValue}`,
+            {
+              headers: {
+                "Authorization":
+                  `Bearer ${token}`
+              }
+            }
+          );
+
+
+        if (!response.ok) {
+
+          throw new Error(
+            "Could not load last month"
+          );
+
+        }
+
+
+        const data =
+          await response.json();
+
+
+        /*
+         * Total expenses
+         */
+
+        const expenses =
+          Number(
+            data.totals?.expenses || 0
+          );
+
+
+        const expenseElement =
+          document.getElementById(
+            "lastMonthExpenses"
+          );
+
+
+        if (expenseElement) {
+
+          expenseElement.textContent =
+            new Intl.NumberFormat(
+              "en-IN",
+              {
+                style: "currency",
+                currency: "INR",
+                maximumFractionDigits: 0
+              }
+            ).format(expenses);
+
+        }
+
+
+        /*
+         * Number of transactions
+         */
+
+        const transactionCount =
+          Number(
+            data.totals?.transaction_count || 0
+          );
+
+
+        const transactionElement =
+          document.getElementById(
+            "lastMonthTransactions"
+          );
+
+
+        if (transactionElement) {
+
+          transactionElement.textContent =
+            transactionCount;
+
+        }
+
+
+      } catch (error) {
+
+        console.error(
+          "Last month error:",
+          error
+        );
+
+      }
+
+    }
+
+
+
+    /*
+     * Load last month after page loads
+     */
+
+    document.addEventListener(
+      "DOMContentLoaded",
+      function () {
+
+        loadLastMonth();
+
+      }
+    );
+
+
+
+    /*
+     * Refresh button
+     */
+
+    document.addEventListener(
+      "click",
+      function (event) {
+
+        if (
+          event.target &&
+          event.target.id ===
+          "lastMonthRefresh"
+        ) {
+
+          loadLastMonth();
+
+        }
+
+      }
+    );
+
+  </script>
+
+</body>
+</html>
