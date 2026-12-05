@@ -15,22 +15,22 @@ async function api(url, opts = {}) {
         headers.Authorization = 'Bearer ' + state.token;
     }
 
-    const r = await fetch(`${API_BASE}${url}`, {
+    const response = await fetch(`${API_BASE}${url}`, {
         ...opts,
         headers
     });
 
-    let d = {};
+    let data = {};
 
     try {
-        d = await r.json();
+        data = await response.json();
     } catch {}
 
-    if (!r.ok) {
-        throw new Error(d.message || 'Request failed');
+    if (!response.ok) {
+        throw new Error(data.message || 'Request failed');
     }
 
-    return d;
+    return data;
 }
 function toast(msg,type='ok'){const t=$('#toast');t.textContent=msg;t.className=type;clearTimeout(window.__toast);window.__toast=setTimeout(()=>t.className='',3000)}
 function setAuth(mode){$$('.tab').forEach(x=>x.classList.toggle('active',x.dataset.auth===mode));$('#loginForm').classList.toggle('hidden',mode!=='login');$('#registerForm').classList.toggle('hidden',mode!=='register')}
