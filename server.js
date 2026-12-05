@@ -18,7 +18,11 @@ const pool = new Pool({
   database: process.env.DB_NAME || 'financeflow'
 });
 
-app.use(cors());
+app.use(cors({
+    origin: [
+        "https://tejaswini004.github.io"
+    ]
+}));
 app.use(express.json());
 app.use(express.urlencoded({ extended: true }));
 app.use(express.static(path.join(__dirname, 'public')));
