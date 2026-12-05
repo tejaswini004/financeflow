@@ -3,6 +3,7 @@ const state={token:localStorage.getItem('ff_token'),user:null,categories:[],page
 const money=n=>'₹'+Number(n||0).toLocaleString('en-IN',{minimumFractionDigits:0,maximumFractionDigits:2});
 const esc=s=>String(s??'').replace(/[&<>"']/g,m=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#039;'}[m]));
 const today=()=>new Date().toISOString().slice(0,10);
+const API_BASE = 'https://financeflow-2u1p.onrender.com/';
 async function api(url,opts={}){const headers={'Content-Type':'application/json',...(opts.headers||{})};if(state.token)headers.Authorization='Bearer '+state.token;const r=await fetch(url,{...opts,headers});let d={};try{d=await r.json()}catch{}if(!r.ok)throw new Error(d.message||'Request failed');return d}
 function toast(msg,type='ok'){const t=$('#toast');t.textContent=msg;t.className=type;clearTimeout(window.__toast);window.__toast=setTimeout(()=>t.className='',3000)}
 function setAuth(mode){$$('.tab').forEach(x=>x.classList.toggle('active',x.dataset.auth===mode));$('#loginForm').classList.toggle('hidden',mode!=='login');$('#registerForm').classList.toggle('hidden',mode!=='register')}
@@ -85,11 +86,11 @@ async function loadLastMonth() {
 
         // Get dashboard data for previous month
         const response = await fetch(
-            `/api/dashboard?month=${monthValue}`,
+           `${API_BASE}/api/dashboard?month=${monthValue}`,
             {
                 headers: {
                     "Authorization":
-                        `Bearer ${localStorage.getItem("token")}`
+                        `Bearer ${localStorage.getItem("ff_token")}`
                 }
             }
         );
